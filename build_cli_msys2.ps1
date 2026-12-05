@@ -35,9 +35,11 @@ $Includes = @(
     "-I$Root"
 )
 
+# Standalone cubiomes utilities (own main): keep out of the library/CLI link.
+$ExcludedCubiomesC = @('tests.c', 'xradv.c')
 $CSources = @()
 $CSources += Get-ChildItem -Path $CubiomesRoot -Filter *.c -File |
-    Where-Object { $_.Name -ne "tests.c" } |
+    Where-Object { $ExcludedCubiomesC -notcontains $_.Name } |
     ForEach-Object { @{ Path = $_.FullName; Name = $_.BaseName } }
 $FeaturesRoot = Join-Path $CubiomesRoot "features"
 if (Test-Path $FeaturesRoot) {
