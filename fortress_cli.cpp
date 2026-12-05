@@ -54,6 +54,7 @@ struct Options {
     int minLong = 0;
     int minShort = 0;
     int minHeight = 0;
+    int skipBiomeFilter = 0;
     int threads = 0;
 
     int limit = 0;
@@ -186,6 +187,7 @@ void printUsage(std::ostream &os) {
         "Search parameters:\n"
         "  --mc <id|version>       generation base, default 26.3 (1.18~26.3+)\n"
         "  --cross-filter all|triple-quad|quad   default all\n"
+        "  --skip-biome-filter     cross mode: skip 64-block soul sand valley check\n"
         "  --min-long <int>        span mode: minimum long edge, default 0\n"
         "  --min-short <int>       span mode: minimum short edge, default 0\n"
         "                          (0 means use --min-long, matching the GUI)\n"
@@ -368,6 +370,8 @@ Options parseOptions(int argc, char **argv) {
             const std::string_view value = requireValue(argc, argv, i, arg);
             if (!parseCrossFilter(value, options.crossFilter))
                 usageError("invalid --cross-filter: " + std::string(value));
+        } else if (arg == "--skip-biome-filter") {
+            options.skipBiomeFilter = 1;
         } else if (arg == "--min-long") {
             if (!parseInt(requireValue(argc, argv, i, arg), options.minLong) || options.minLong < 0)
                 usageError("invalid --min-long");
@@ -446,6 +450,7 @@ std::string formatReport(const Options &options, const std::vector<FortressHit> 
         << " radius=" << options.radius
         << " search=[" << minX << "," << maxX << "]x[" << minZ << "," << maxZ << "]"
         << " crossFilter=" << filterName(options.crossFilter)
+        << " skipBiomeFilter=" << (options.skipBiomeFilter ? "true" : "false")
         << " minLong=" << options.minLong
         << " minShort=" << options.minShort
         << " minHeight=" << options.minHeight
@@ -510,6 +515,7 @@ int run(int argc, char **argv) {
     cfg.minLong = options.minLong;
     cfg.minShort = options.minShort;
     cfg.minHeight = options.minHeight;
+    cfg.skipBiomeFilter = options.skipBiomeFilter;
 
     Progress progress{};
     ThreadSafeResults<FortressHit> results;

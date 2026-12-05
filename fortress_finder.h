@@ -63,6 +63,8 @@ struct SearchConfig {
     int minLong = 0;
     int minShort = 0;
     int minHeight = 0;
+    /** cross mode: 1 = skip soul-sand-valley biome check within 64 blocks */
+    int skipBiomeFilter = 0;
 };
 
 /** Global pause / resume / stop control shared by all in-flight searches. */

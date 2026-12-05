@@ -56,7 +56,7 @@ static jintArray makeIntArray(JNIEnv *env, const std::vector<jint> &data) {
  *
  *   fortressSearch(int mode, long seed, int centerX, int centerZ, int r,
  *                  int mc, int crossFilter, int minLong, int minShort,
- *                  int minHeight, int numThreads) -> int[]
+ *                  int minHeight, boolean skipBiomeFilter, int numThreads) -> int[]
  *       cross mode: 6 ints per hit  [chunkX, chunkZ, x, y, z, shapeCode]
  *       span  mode: 8 ints per hit  [chunkX, chunkZ, x, y, z, spanX, spanY, spanZ]
  *   getSearchProgress() -> [current, total, phase1, status] or null
@@ -65,7 +65,8 @@ static jintArray makeIntArray(JNIEnv *env, const std::vector<jint> &data) {
  */
 JNIEXPORT jintArray JNICALL Java_sunnyslopes_fortressfinder_FortressFinderBridge_fortressSearch
   (JNIEnv *env, jclass, jint mode, jlong seed, jint centerX, jint centerZ, jint r,
-   jint mc, jint crossFilter, jint minLong, jint minShort, jint minHeight, jint numThreads) {
+   jint mc, jint crossFilter, jint minLong, jint minShort, jint minHeight,
+   jboolean skipBiomeFilter, jint numThreads) {
     g_lastSearchMode = mode;
 
     SearchConfig cfg;
@@ -79,6 +80,7 @@ JNIEXPORT jintArray JNICALL Java_sunnyslopes_fortressfinder_FortressFinderBridge
     cfg.minLong = minLong;
     cfg.minShort = minShort;
     cfg.minHeight = minHeight;
+    cfg.skipBiomeFilter = skipBiomeFilter ? 1 : 0;
 
     // Per-call progress + results so concurrent list-mode seed searches do not clobber each other.
     Progress localProgress{};

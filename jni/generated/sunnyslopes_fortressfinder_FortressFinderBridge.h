@@ -48,10 +48,10 @@ extern "C" {
 /*
  * Class:     sunnyslopes_fortressfinder_FortressFinderBridge
  * Method:    fortressSearch
- * Signature: (IJIIIIIIIII)[I
+ * Signature: (IJIIIIIIIIZI)[I
  */
 JNIEXPORT jintArray JNICALL Java_sunnyslopes_fortressfinder_FortressFinderBridge_fortressSearch
-  (JNIEnv *, jclass, jint, jlong, jint, jint, jint, jint, jint, jint, jint, jint, jint);
+  (JNIEnv *, jclass, jint, jlong, jint, jint, jint, jint, jint, jint, jint, jint, jboolean, jint);
 
 /*
  * Class:     sunnyslopes_fortressfinder_FortressFinderBridge

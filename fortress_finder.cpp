@@ -134,6 +134,7 @@ namespace {
         int minLong = 0;
         int minShort = 0;
         int minHeight = 0;
+        bool skipBiomeFilter = false;
     };
 
     InternalConfig toInternal(const SearchConfig &cfg) {
@@ -151,6 +152,7 @@ namespace {
         ic.minLong = cfg.minLong;
         ic.minShort = cfg.minShort > 0 ? cfg.minShort : cfg.minLong;
         ic.minHeight = cfg.minHeight;
+        ic.skipBiomeFilter = cfg.skipBiomeFilter != 0;
         return ic;
     }
 
@@ -554,7 +556,8 @@ namespace {
                     return 0;
                 if (!cfg.area.inInit(h.outX, h.outZ))
                     return 0;
-                if (!onlySoulSandValley(&g, h.outX, h.outY, h.outZ, progress))
+                if (!cfg.skipBiomeFilter
+                    && !onlySoulSandValley(&g, h.outX, h.outY, h.outZ, progress))
                     return 0;
 
                 const int code = shapeNameToCode(shapeName);
